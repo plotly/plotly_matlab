@@ -84,9 +84,6 @@ toolbox (`.mltbx`) and attaches it to a draft GitHub release.
    a draft release with `plotly_matlab-<version>.mltbx` attached and release
    notes generated from the merged pull requests.
 3. Review the draft on the repository's Releases page and click **Publish**.
-   Services connected to the repository, such as File Exchange and Zenodo, are
-   notified when the release is published, which is why CI only creates a
-   draft: by then the `.mltbx` is already attached.
 
 If CI fails, nothing has been published yet. Delete the draft if there is one,
 delete the tag (`git push --delete origin 3.2.0` and `git tag -d 3.2.0`), fix
