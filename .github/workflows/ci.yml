@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Octave, Xvfb and packages
         run: |
@@ -35,7 +35,7 @@ jobs:
         release: [R2021a, R2022a, R2023a, R2024a, R2025a, R2026a, R2026b]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up MATLAB
         uses: matlab-actions/setup-matlab@v3
@@ -60,7 +60,7 @@ jobs:
 
       - name: Upload gallery
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gallery-${{ matrix.release }}
           path: gallery/
@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # R2023a is the oldest release with matlab.addons.toolbox.ToolboxOptions
       - name: Set up MATLAB
@@ -84,7 +84,7 @@ jobs:
           command: buildtool package
 
       - name: Upload toolbox
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: toolbox
           path: release/*.mltbx
@@ -106,7 +106,7 @@ jobs:
     steps:
       # no checkout: fig2plotly must come from the installed toolbox
       - name: Download toolbox
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: toolbox
           path: release
