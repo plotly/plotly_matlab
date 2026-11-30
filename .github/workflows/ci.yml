@@ -134,5 +134,7 @@ jobs:
             p = plotlyfig(fig, "visible", "off");
             assert(numel(p.data) == 1, "plotlyfig converted %d traces, expected 1", numel(p.data));
             addtheme(struct("layout", struct()), "ggplot2");
+            clear p;  % plotlyfig's destructor must run while the toolbox is still installed
+            close(fig);
             matlab.addons.toolbox.uninstallToolbox(installed);
             assert(isempty(which("fig2plotly")), "fig2plotly is still on the path after uninstalling");
