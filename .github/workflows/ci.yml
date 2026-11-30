@@ -90,13 +90,19 @@ jobs:
           path: release/*.mltbx
 
   install-toolbox:
-    name: install-toolbox (${{ matrix.release }})
+    name: install-toolbox (${{ matrix.os }}, ${{ matrix.release }})
     needs: package-toolbox
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-24.04]
         release: [R2021a, R2026a, R2026b]
+        include:
+          - os: windows-latest
+            release: R2026b
+          - os: macos-latest
+            release: R2026b
     steps:
       # no checkout: fig2plotly must come from the installed toolbox
       - name: Download toolbox
