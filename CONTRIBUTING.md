@@ -62,3 +62,32 @@ makegallery('Functions', {'myplot'}, 'Open', false)
 ```
 
 Keep commits to one logical change with a short imperative message.
+
+## Releasing
+
+Releases are made from `master` by pushing a version tag. CI then tests the
+toolbox (`.mltbx`) and attaches it to a draft GitHub release.
+
+1. Set the new version in `plotly/plotly_aux/plotly_version.m` (for example
+   `"3.2.0"`) and merge that change into `master`. This file is the only place
+   the version is kept; the toolbox takes its version from it.
+2. Tag the merged commit with the plain version (no `v` prefix) and push the
+   tag:
+
+   ```bash
+   git tag 3.2.0
+   git push origin 3.2.0
+   ```
+
+   CI checks that the tag matches `plotly_version.m`, runs all the tests,
+   installs the packaged toolbox on Linux, Windows and macOS, and then creates
+   a draft release with `plotly_matlab-<version>.mltbx` attached and release
+   notes generated from the merged pull requests.
+3. Review the draft on the repository's Releases page and click **Publish**.
+   Services connected to the repository, such as File Exchange and Zenodo, are
+   notified when the release is published, which is why CI only creates a
+   draft: by then the `.mltbx` is already attached.
+
+If CI fails, nothing has been published yet. Delete the draft if there is one,
+delete the tag (`git push --delete origin 3.2.0` and `git tag -d 3.2.0`), fix
+the problem, and tag again.
