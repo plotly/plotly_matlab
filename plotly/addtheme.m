@@ -25,14 +25,4 @@ function f = addtheme(f, theme)
     theme_template = jsondecode(str);
 
     f.layout.template = theme_template;
-
-    if isfield(f.layout.template.layout, 'paper_bgcolor')
-        disp(strcat('layout.bg_paper:::',...
-            f.layout.template.layout.paper_bgcolor))
-    end
-
-    if isfield(f.layout.template.layout, 'plot_bgcolor')
-        disp(strcat('layout.plot_bgcolor:::',...
-            f.layout.template.layout.plot_bgcolor))
-    end
 end
