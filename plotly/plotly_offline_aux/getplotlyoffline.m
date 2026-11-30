@@ -6,8 +6,12 @@ function getplotlyoffline(plotly_bundle_url)
     end
 
     try
-        % download bundle
-        plotly_bundle = webread(plotly_bundle_url);
+        % download bundle; Octave 11.1's webread errors even on plain web pages
+        if is_octave()
+            plotly_bundle = urlread(plotly_bundle_url);
+        else
+            plotly_bundle = webread(plotly_bundle_url);
+        end
     catch exception
         disp("Whoops! There was an error attempting to download the MATLAB offline Plotly bundle");
         rethrow(exception);

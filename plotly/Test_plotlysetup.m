@@ -35,6 +35,23 @@ classdef Test_plotlysetup < PlotlyTestCase
             tc.verifyTrue(~isempty(strfind(output, ...
                 'addpath(genpath(''/opt/it''''s here/plotly''));')), output);
         end
+
+        function testGetPlotlyOfflineDownloadsBundle(tc)
+            if isempty(getenv('CI'))
+                return % downloads plotly.js from the CDN
+            end
+            sandbox = Test_plotlysetup.enterSetupSandbox(); %#ok<NASGU>
+            if ~strcmp(getuserdir(), getenv('HOME'))
+                return % getuserdir() is outside the sandbox, so this would replace the real bundle.
+            end
+
+            evalc('getplotlyoffline()');
+
+            bundle = fileread(fullfile(getenv('HOME'), '.plotly', 'plotlyjs', ...
+                'plotly-matlab-offline-bundle.js'));
+            tc.verifyTrue(~isempty(strfind(bundle(1:min(end, 100)), 'plotly.js v2.35.3')), ...
+                'the saved bundle does not start with the plotly.js 2.35.3 header');
+        end
     end
 
     methods (Static)
