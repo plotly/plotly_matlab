@@ -96,7 +96,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: [R2021a, R2026a]
+        release: [R2021a, R2026a, R2026b]
     steps:
       # no checkout: fig2plotly must come from the installed toolbox
       - name: Download toolbox
