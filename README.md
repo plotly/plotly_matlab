@@ -11,8 +11,6 @@
   </a>
 </div>
 
-Version: 3.1.0
-
 *MATLAB is a registered trademark of The MathWorks, Inc.*
 
 ## Features
