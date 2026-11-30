@@ -16,23 +16,44 @@
 ## Features
 
 - Convert native MATLAB and GNU Octave figures to interactive [Plotly](https://plotly.com) charts with a single line of code
-- Fully offline: charts render locally in your browser — plotly.js is downloaded once during setup and cached on your machine
+- Fully offline: charts render locally in your browser — plotly.js is downloaded once after installing and cached on your machine
 - Publication-quality static export (PNG, JPEG, PDF, SVG) via the Kaleido runtime (downloaded once during setup)
 - Comparison gallery generator (`makegallery`) showing native and converted figures side by side
 
 ## Install
 
-Download the latest version of the wrapper:
+### MATLAB (R2021a or later)
 
-- [github.com/plotly/plotly_matlab/archive/master.zip](https://github.com/plotly/plotly_matlab/archive/master.zip)
+1. Download `plotly_matlab-<version>.mltbx` from the [latest release](https://github.com/plotly/plotly_matlab/releases/latest).
+2. In MATLAB's file browser, double-click the file and follow the installer, or run:
 
-Then, from the extracted folder, run:
+   ```matlab
+   matlab.addons.install('plotly_matlab-<version>.mltbx')
+   ```
+
+   The toolbox installs into your Add-Ons folder, and MATLAB adds it to the path.
+3. Download plotly.js (needs an internet connection the first time):
+
+   ```matlab
+   getplotlyoffline()
+   ```
+
+### GNU Octave, or MATLAB from source
+
+Download the [source](https://github.com/plotly/plotly_matlab/archive/master.zip) (or clone the repository), then run from the extracted folder:
 
 ```matlab
-plotlysetup_offline()   % one-time setup: downloads and caches plotly.js for offline usage (requires internet once)
+plotlysetup_offline()   % adds plotly to the path and downloads plotly.js (requires internet once)
 ```
 
-This works in both MATLAB and GNU Octave.
+This adds plotly to the path for the current session and prints the `addpath` line to add to your `~/.octaverc` (Octave) or `startup.m` (MATLAB) to keep it there.
+
+### Uninstall
+
+- Toolbox: `matlab.addons.uninstall('Plotly Graphing Library for MATLAB')`
+- Source: delete the folder and the `addpath` line from your `~/.octaverc` or `startup.m`
+
+The plotly.js bundle and any saved Plotly credentials are kept in a `.plotly` folder in your home folder (`%APPDATA%\.plotly` on Windows); delete it to remove them too.
 
 ## Usage
 
@@ -78,7 +99,7 @@ saveplotlyfig(p, 'testimage.svg')  % PNG, JPEG, PDF, and SVG supported
 Offline usage is the default and requires nothing. For online features — storing charts on the Plotly cloud, retrieving figures with `getplotlyfig`, and streaming — configure your Plotly credentials:
 
 ```matlab
-plotlysetup_online('your_username', 'your_api_key')
+saveplotlycredentials('your_username', 'your_api_key')
 ```
 
 ## Retrieving figures
