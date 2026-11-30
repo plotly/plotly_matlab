@@ -52,5 +52,6 @@ function packageTask(~)
     if ~isfolder(fullfile(root, "release"))
         mkdir(fullfile(root, "release"));
     end
+    fprintf('Packaging %d files into %s\n', numel(opts.ToolboxFiles), opts.OutputFile);
     matlab.addons.toolbox.packageToolbox(opts);
 end
