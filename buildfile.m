@@ -25,6 +25,10 @@ function packageTask(~)
 
     version = regexp(fileread(fullfile(root, 'plotly', 'plotly_aux', 'plotly_version.m')), ...
         '"(\d+\.\d+\.\d+)"', 'tokens', 'once');
+    if isempty(version)
+        error('buildfile:version', ...
+            'could not read a version like "1.2.3" from plotly/plotly_aux/plotly_version.m');
+    end
     version = string(version{1});
 
     % ship the license at the toolbox root; the copy only lives for the build
