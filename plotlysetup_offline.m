@@ -1,7 +1,7 @@
 function plotlysetup_offline(plotly_bundle_url, varargin)
     % CALL: plotlysetup_offline(plotly_bundle_url);
     % WHERE: plotly_bundle_url is the plotly bundle url, e.g. https://cdn.plot.ly/plotly-2.35.3.min.js
-    % If no argument is provided, the default https://cdn.plot.ly/plotly-2.35.3.min.js is used.
+    % If no argument is provided, getplotlyoffline's default bundle is used.
     % [1] adds plotly api to search path and prints how to keep it there
 
     %DEFAULT OUTPUT
@@ -9,9 +9,7 @@ function plotlysetup_offline(plotly_bundle_url, varargin)
     exception.identifier = '';
 
     try %check number of inputs
-        if nargin == 0
-            plotly_bundle_url = 'https://cdn.plot.ly/plotly-2.35.3.min.js';
-        elseif nargin>1
+        if nargin>1
             error('plotly:wrongInput',....
                 ['\n\nWhoops! Wrong number of inputs. Please run >> help plotlysetup_offline \n',...
                 'for more information regarding the setup your Plotly API MATLAB \n',...
@@ -43,7 +41,11 @@ function plotlysetup_offline(plotly_bundle_url, varargin)
 
     %get offline bundle
     fprintf('\nNow downloading the plotly offline bundle ...');
-    getplotlyoffline(plotly_bundle_url);
+    if nargin == 0
+        getplotlyoffline();
+    else
+        getplotlyoffline(plotly_bundle_url);
+    end
 
     %greet the people!
     fprintf('\nWelcome to Plotly! If you are new to Plotly please enter: >> plotlyhelp to get started!\n\n')

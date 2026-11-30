@@ -1,4 +1,10 @@
 function getplotlyoffline(plotly_bundle_url)
+    % GETPLOTLYOFFLINE(url) downloads the plotly.js bundle used for offline
+    % plots; without url it downloads plotly.js 2.35.3
+    if nargin < 1
+        plotly_bundle_url = 'https://cdn.plot.ly/plotly-2.35.3.min.js';
+    end
+
     try
         % download bundle
         plotly_bundle = webread(plotly_bundle_url);
