@@ -7,12 +7,19 @@ function packageTask(~)
     root = fileparts(mfilename('fullpath'));
 
     % only tracked files: a working copy also holds downloads such as the
-    % Kaleido binaries under plotly/kaleido
-    [status, listing] = system(sprintf('git -C "%s" ls-files plotly', root));
+    % Kaleido binaries under plotly/kaleido; -z lists names unquoted,
+    % separated by NUL characters
+    [status, listing] = system(sprintf('git -C "%s" ls-files -z plotly', root));
     if status ~= 0
         error('buildfile:git', 'git ls-files failed:\n%s', listing);
     end
-    files = string(splitlines(strtrim(listing)));
+    files = split(string(listing), char(0));
+    files = files(files ~= "");
+    missing = files(~isfile(root + "/" + files));
+    if ~isempty(missing)
+        error('buildfile:missingFiles', 'git ls-files listed files that do not exist:\n%s', ...
+            strjoin(missing, newline));
+    end
     files = files(~startsWith(files, "plotly/testing/") & ~contains(files, "/Test_"));
     folders = unique(regexprep(files(endsWith(files, ".m")), '/[^/]*$', ''));
 
