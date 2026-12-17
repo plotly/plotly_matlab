@@ -53,7 +53,7 @@ ecosystems, which are widely used in scientific research, both lacked a plotting
 that is interactive and web-based. This library bridges this gap by providing an easy
 way to generate Plotly figures from a broad range of native plots supported by Octave and MATLAB.
 
-[^1]: Cited 1,061 times as of Aug 2026 (https://openalex.org/works/W2991157178)
+[^1]: Cited 1,061 times as of August 2026 (https://openalex.org/works/W2991157178)
 
 # State of the field
 
