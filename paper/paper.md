@@ -62,7 +62,7 @@ languages [@dotnet]. For MATLAB and Octave, the existing alternatives cover
 only part of the workflow: `export_fig` [@export_fig] is a widely used tool for
 high-quality static export of figures but produces no interactive charts;
 `matlab2tikz` [@matlab2tikz] targets LaTeX documents with generated TikZ code;
-and the `gramm` package [@gramm] provides a grammar-of-graphics interface for
+and the `gramm` package [@gramm] provides a grammar-of-graphics interface [@grammar-of-graphics] for
 statistical visualization in MATLAB but renders to native figures rather than
 web charts. Rather than extending an existing binding, this library implements
 figure conversion directly from each engine's native graphics object model,
